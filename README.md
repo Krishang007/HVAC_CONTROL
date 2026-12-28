@@ -31,4 +31,26 @@ results = verify_dht11()
 
 The tests cover ideal readings, bias, noise, frozen readings, dropouts, and out-of-range values. They write results to `verification/reports/` and test vectors to `verification/test_vectors/`. The [sensor parameter function](mathematical_model/dht11_parameters.m) defines the test defaults, including a 10-second sampling interval and 1 °C resolution.
 
-The older `verification/run_thermal_mil.m` script expects the integrator at the top level of the diagram. The current [Simulink model](simulink/DESIGN.slx) places it inside **Thermal Plant**.
+## Closed-loop thermostat
+
+An on/off controller with hysteresis switches a heater using only the DHT11 reading. The heater is forced off when the reading is invalid.
+
+```mermaid
+flowchart LR
+  S[Setpoint] --> H[Hysteresis thermostat] --> G[Validity gate] --> P[Thermal plant]
+  P --> D[DHT11 model]
+  D -->|reading| H
+  D -->|valid flag| G
+```
+
+Close `DESIGN`, then run these from the repository root. The first command creates `simulink/HVAC_closed_loop.slx`.
+
+```matlab
+addpath('control','verification/mil')
+build_closed_loop
+results = verify_closed_loop()
+```
+
+To simulate interactively, set `R`, `C`, `T_o` and `T_initial` as above and press Run. Controller defaults are in [controller_parameters.m](mathematical_model/controller_parameters.m).
+
+**Limitation:** a frozen but plausible reading is not detected. A real system needs an independent over-temperature cutoff.
