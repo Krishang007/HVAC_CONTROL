@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "firmware",
+			"path": "../../../../github/HVAC_CONTROL/firmware"
+		},
+		{
+			"name": "Hvac",
+			"path": ".."
+		}
+	],
+	"settings": {}
+}

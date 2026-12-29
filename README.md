@@ -1,4 +1,17 @@
 # HVAC Control
+## Project overview
+
+This project is a MATLAB/Simulink HVAC control simulation that studies room thermal behavior, DHT11 temperature measurements, and closed-loop heating control.
+
+It models:
+
+- Room temperature dynamics using thermal resistance and capacitance
+- 10-second sensor sampling and 1 °C quantization
+- Sensor bias, seeded noise, range checks, and fault injection
+- A 21 °C on/off thermostat with 1 °C hysteresis
+- Heater shutdown when sensor readings are invalid
+- MIL verification of the thermal plant, sensor, and closed-loop controller
+- CSV results and plots for repeatable test evidence
 
 This MATLAB and Simulink project models how a room warms or cools under constant heating power. It compares the room temperature with a simulated DHT11 reading so you can study sampling, rounding, noise, and sensor faults.
 

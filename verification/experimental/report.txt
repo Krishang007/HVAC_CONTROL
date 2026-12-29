@@ -1,0 +1,5 @@
+PASS | hvac_20261228_222942.csv | tolerance 1.0e-06
+CSV rows 317 | logged T 639901 RH 639901 | expected grid 639901 | duration 639.900000000 s
+Columns: T time (s), RH time (s), temperature (C), humidity (% RH)
+Max absolute error: 1.13686837722e-13 1.13686837722e-13 0 0
+RMSE: 4.18674622208e-14 4.18674622208e-14 0 0
